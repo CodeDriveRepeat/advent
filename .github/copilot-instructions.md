@@ -7,8 +7,9 @@ The goal of these instructions is to give an AI coding agent immediate, actionab
 **Big Picture**
 
 - The app is in `src/`:
-  - `src/data/doors.js` — canonical door data: `characterType` and `message` arrays (length 24).
-  - `src/components/` — UI components: `Door.jsx`, `DoorModal.jsx`, `Character.jsx`. CSS is colocated as `*.css` next to components.
+  - `src/data/doors.js` - canonical door data: `characterTypes`, `messages` and `bonuses` arrays (length 24), plus the shuffled `LAYOUT_ORDER` and door `SIZES`.
+  - `src/lib/` - `calendar.js` (date locking, `?day=` override, countdown math), `storage.js` (safe localStorage), `sound.js` (Web Audio effects).
+  - `src/components/` - `Door`, `DoorModal`, `Character`, `Tree`, `Countdown`, `Snow`, `Burst`. CSS is colocated where a component has its own styles; shared styles live in `src/App.css`.
   - `package.json` and `vite.config.js` control dev, build and deployment behavior (note `base` uses `GITHUB_PAGES` env var).
 
 **Where to make changes (examples)**
@@ -37,7 +38,7 @@ The goal of these instructions is to give an AI coding agent immediate, actionab
 **Small implementation notes / gotchas**
 
 - The Vite `base` path is toggled by `process.env.GITHUB_PAGES` in `vite.config.js`. CI/Actions or local `build:gh` set that to `true`.
-- There are no automated tests in this repo; validate visually by running `npm run dev` for the web UI.
+- There are no automated tests in this repo; validate visually by running `npm run dev` for the web UI. Use `?day=N` or `?day=all` to test door locking outside December.
 
 **If you're editing the repo as an AI**
 

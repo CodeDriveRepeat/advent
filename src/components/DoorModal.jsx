@@ -1,90 +1,127 @@
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Character from './Character'
 import './DoorModal.css'
 
-function DoorModal({ door, onClose, year = new Date().getFullYear() }) {
+function Joke({ bonus }) {
+  const [revealed, setRevealed] = useState(false)
   return (
-    <AnimatePresence>
+    <div className="bonus bonus-joke">
+      <span className="bonus-tag">Holiday joke</span>
+      <p className="bonus-q">{bonus.q}</p>
+      <AnimatePresence initial={false}>
+        {revealed ? (
+          <motion.p key="a" className="bonus-a"
+            initial={{ opacity: 0, y: 8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
+            {bonus.a}
+          </motion.p>
+        ) : (
+          <motion.button key="btn" type="button" className="btn btn-gold" onClick={() => setRevealed(true)}
+            exit={{ opacity: 0, scale: 0.9 }}>
+            Reveal punchline
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function Trivia({ bonus, answer, onAnswer }) {
+  const answered = answer != null
+  return (
+    <div className="bonus bonus-trivia">
+      <span className="bonus-tag">Daily trivia</span>
+      <p className="bonus-q">{bonus.q}</p>
+      <div className="trivia-options">
+        {bonus.options.map((opt, i) => {
+          let cls = 'trivia-option'
+          if (answered && i === bonus.answer) cls += ' is-correct'
+          else if (answered && i === answer) cls += ' is-wrong'
+          return (
+            <button key={opt} type="button" className={cls} disabled={answered} onClick={() => onAnswer(i)}>
+              {opt}
+            </button>
+          )
+        })}
+      </div>
+      {answered && (
+        <motion.p className="trivia-result" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+          <strong>{answer === bonus.answer ? 'Correct! 🎉' : 'Not quite!'}</strong> {bonus.fact}
+        </motion.p>
+      )}
+    </div>
+  )
+}
+
+function DoorModal({ door, year, onClose, onPrev, onNext, triviaAnswer, onAnswer }) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowLeft' && onPrev) onPrev()
+      else if (e.key === 'ArrowRight' && onNext) onNext()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose, onPrev, onNext])
+
+  useEffect(() => {
+    closeRef.current?.focus()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
+
+  return (
+    <motion.div
+      className="modal-overlay"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+    >
       <motion.div
-        className="modal-overlay"
-        onClick={onClose}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        onClick={(e) => e.stopPropagation()}
+        initial={{ scale: 0.85, opacity: 0, y: 40 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        style={{ '--char': door.character.color }}
       >
-        <motion.div
-          className="modal-content"
-          onClick={(e) => e.stopPropagation()}
-          initial={{ scale: 0.5, opacity: 0, y: 50 }}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.5, opacity: 0, y: 50 }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Close">×</button>
+
+        <p className="modal-eyebrow">December {door.number}, {year}</p>
+        <h2 id="modal-title" className="modal-title">{door.character.name}</h2>
+
+        <Character key={door.number} character={door.character} />
+
+        <motion.p
+          key={`msg-${door.number}`}
+          className="modal-message"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
         >
-          <button className="modal-close" onClick={onClose}>×</button>
-          
-          <motion.div
-            className="modal-header"
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <h2>Day {door.number} — Advent {year}</h2>
-          </motion.div>
+          {door.message}
+        </motion.p>
 
-          <motion.div
-            className="modal-character"
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-          >
-            <Character type={door.characterType} />
-          </motion.div>
+        {door.bonus.type === 'joke'
+          ? <Joke key={door.number} bonus={door.bonus} />
+          : <Trivia key={door.number} bonus={door.bonus} answer={triviaAnswer} onAnswer={onAnswer} />}
 
-          <motion.div
-            className="modal-message"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            <p>{door.message}</p>
-          </motion.div>
-
-          <motion.div
-            className="modal-confetti"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            {[...Array(16)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="confetti-piece"
-                initial={{ y: -30, x: 0, opacity: 1, rotate: 0, scale: 1 }}
-                animate={{
-                  y: [0, 220 + Math.random() * 40],
-                  x: [0, Math.random() * 220 - 110],
-                  opacity: [1, 0.8, 0],
-                  rotate: [0, 180 + Math.random() * 180],
-                  scale: [1, 1.3, 1]
-                }}
-                transition={{
-                  duration: 2.2,
-                  delay: 0.6 + i * 0.04,
-                  ease: "easeOut"
-                }}
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  backgroundColor: ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a8e6cf', '#ff8b94', '#FFD700', '#DC143C', '#43A047'][Math.floor(Math.random() * 8)]
-                }}
-              />
-            ))}
-          </motion.div>
-        </motion.div>
+        <div className="modal-nav">
+          <button type="button" className="btn btn-ghost" onClick={onPrev} disabled={!onPrev}>‹ Previous</button>
+          <button type="button" className="btn btn-ghost" onClick={onNext} disabled={!onNext}>Next ›</button>
+        </div>
       </motion.div>
-    </AnimatePresence>
+    </motion.div>
   )
 }
 
 export default DoorModal
-

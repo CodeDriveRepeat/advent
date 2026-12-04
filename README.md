@@ -4,19 +4,25 @@ A beautiful, interactive web-based advent calendar built with React, featuring e
 
 ## ✨ Features
 
-- 🎨 **Beautiful Animations** - Smooth door-opening animations with 3D effects
-- 🎭 **Cool Characters** - Animated emoji characters with sparkles and glow effects
-- 🎁 **24 Interactive Doors** - One for each day leading up to Christmas
-- ❄️ **Animated Background** - Falling snowflakes and gradient background
-- 🎉 **Confetti Effects** - Celebratory confetti when opening doors
-- 📱 **Responsive Design** - Works beautifully on desktop, tablet, and mobile
-- 🎪 **Interactive UI** - Hover effects, smooth transitions, and engaging interactions
+- 🔒 **Real advent rules** - One door unlocks per day (Dec 1 to 24). Future doors stay locked and shake if you try to peek
+- 🚪 **3D swinging doors** - Shuffled layout with oversized doors, just like a real calendar
+- 🎄 **Decorate your tree** - Every opened door hangs an ornament. Door 24 lights the star with a fireworks finale
+- 😂 **Daily bonus** - Each door has a message plus a holiday joke or trivia question, with a running score
+- ★ **On-time stars** - Earn a star for each door opened on its actual day
+- ⏱️ **Live countdown** to Christmas morning
+- 🔊 **Sound effects** generated with Web Audio (toggle in the header)
+- ❄️ **Canvas snowfall and confetti**, with reduced-motion support
+- 💾 **Progress saved** in localStorage per year; keyboard friendly (Esc, ← →)
+
+### Previewing outside December
+
+Add `?day=N` (0 to 24) or `?day=all` to the URL to simulate a given day, e.g. `http://localhost:5173/?day=12`.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 16+ and npm (or yarn/pnpm)
+- Node.js 20.19+ and npm (or yarn/pnpm)
 
 ### Installation
 
