@@ -5,7 +5,7 @@ A beautiful, interactive web-based advent calendar built with React, featuring e
 ## ✨ Features
 
 - 🔒 **Real advent rules** - One door unlocks per day (Dec 1 to 24). Future doors stay locked and shake if you try to peek
-- 🚪 **3D swinging doors** - Shuffled layout with oversized doors, just like a real calendar
+- 🚪 **3D swinging doors** - Laid out in order from 1 to 24, with a special gold door for Christmas Eve
 - 🎄 **Decorate your tree** - Every opened door hangs an ornament. Door 24 lights the star with a fireworks finale
 - 😂 **Daily bonus** - Each door has a message plus a holiday joke or trivia question, with a running score
 - ★ **On-time stars** - Earn a star for each door opened on its actual day

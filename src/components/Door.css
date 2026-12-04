@@ -25,6 +25,7 @@
 .palette-green { --leaf: #1f6b45; --leaf-dark: #0f3d27; }
 .palette-navy { --leaf: #22386b; --leaf-dark: #121f40; }
 .palette-plum { --leaf: #6b2d5c; --leaf-dark: #3d1534; }
+.palette-gold { --leaf: #b8862b; --leaf-dark: #6e4a0e; --accent: #fff3c4; }
 
 .door:focus-visible {
   outline: 3px solid var(--accent);

@@ -7,7 +7,7 @@ The goal of these instructions is to give an AI coding agent immediate, actionab
 **Big Picture**
 
 - The app is in `src/`:
-  - `src/data/doors.js` - canonical door data: `characterTypes`, `messages` and `bonuses` arrays (length 24), plus the shuffled `LAYOUT_ORDER` and door `SIZES`.
+  - `src/data/doors.js` - canonical door data: `characterTypes`, `messages` and `bonuses` arrays (length 24), plus the per-door `PALETTES` colors.
   - `src/lib/` - `calendar.js` (date locking, `?day=` override, countdown math), `storage.js` (safe localStorage), `sound.js` (Web Audio effects).
   - `src/components/` - `Door`, `DoorModal`, `Character`, `Tree`, `Countdown`, `Snow`, `Burst`. CSS is colocated where a component has its own styles; shared styles live in `src/App.css`.
   - `package.json` and `vite.config.js` control dev, build and deployment behavior (note `base` uses `GITHUB_PAGES` env var).

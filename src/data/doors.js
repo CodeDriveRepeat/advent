@@ -84,10 +84,13 @@ const bonuses = [
   { type: 'joke', q: "What do you call Santa's little helpers?", a: 'Subordinate Clauses!' },
 ]
 
-// Shuffled layout like a real advent calendar, plus a few oversized doors.
-const LAYOUT_ORDER = [7, 15, 2, 22, 11, 19, 4, 13, 24, 9, 17, 1, 20, 6, 14, 10, 3, 23, 12, 18, 5, 21, 8, 16]
-const SIZES = { 1: 'wide', 6: 'wide', 9: 'wide', 13: 'wide', 19: 'wide', 21: 'wide', 3: 'tall', 11: 'tall', 17: 'tall', 24: 'xl' }
-const PALETTES = ['red', 'green', 'navy', 'plum']
+// Door colors, picked so no two neighbors match in the 6-column (desktop)
+// or 4-column (mobile) grid.
+const PALETTES = [
+  'red', 'green', 'navy', 'plum', 'green', 'navy', 'plum', 'red',
+  'plum', 'red', 'navy', 'green', 'red', 'green', 'red', 'navy',
+  'plum', 'navy', 'plum', 'red', 'green', 'plum', 'green',
+]
 
 export const doors = Array.from({ length: 24 }, (_, i) => {
   const number = i + 1
@@ -96,9 +99,11 @@ export const doors = Array.from({ length: 24 }, (_, i) => {
     character: characters[characterTypes[i]],
     message: messages[i],
     bonus: bonuses[i],
-    size: SIZES[number] || 'normal',
-    palette: PALETTES[(number * 7) % PALETTES.length],
+    size: 'normal',
+    // Door 24 (Christmas Eve) gets a special gold door
+    palette: number === 24 ? 'gold' : PALETTES[number - 1],
   }
 })
 
-export const layout = LAYOUT_ORDER.map((n) => doors[n - 1])
+// Doors are shown in order, 1 through 24.
+export const layout = doors
